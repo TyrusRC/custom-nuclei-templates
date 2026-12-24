@@ -17,7 +17,7 @@ info:
   reference:
     - https://github.com/geeknik/the-nuclei-templates/blob/main/circarlife-default-login.yaml
     - https://www.cisa.gov/news-events/ics-advisories/icsa-19-031-01
-  tags: custom,misconfigurations,iot,circarlife,default-login
+  tags: custom,misconfigurations,iot,circarlife,default-login,intrusive
 
 http:
   - method: GET

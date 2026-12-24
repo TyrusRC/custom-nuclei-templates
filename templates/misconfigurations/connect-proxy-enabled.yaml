@@ -15,7 +15,7 @@ info:
   reference:
     - https://github.com/panch0r3d/nuclei-templates/blob/master/connect-proxy.yaml
     - https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.6
-  tags: custom,misconfig,proxy,open-proxy,connect
+  tags: custom,misconfig,proxy,open-proxy,connect,intrusive
 
 http:
   - raw:

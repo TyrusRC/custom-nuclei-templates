@@ -3,7 +3,7 @@
 
 tests/fixtures/<template-id>.json holds "positive" and "negative" cases. A case is
 {"name": ..., "routes": {path: {"status": 200, "headers": {...}, "body": "..."}}};
-any other path answers 404. A positive case must produce a finding, a negative one none.
+any other path answers 404. "body_hex" gives a binary body in place of "body". A positive case must produce a finding, a negative one none.
 A positive case may list "extract": the values the template must extract.
 Nothing leaves 127.0.0.1.
 """
@@ -28,7 +28,8 @@ def run(template, case, home):
         def answer(self):
             methods.append(self.command)
             route = routes.get(self.path, {"status": 404, "body": "not found"})
-            body = route.get("body", "").encode()
+            body = (bytes.fromhex(route["body_hex"]) if "body_hex" in route
+                    else route.get("body", "").encode())
             self.send_response(route.get("status", 200))
             for name, value in route.get("headers", {}).items():
                 self.send_header(name, value)
