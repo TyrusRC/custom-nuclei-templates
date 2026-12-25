@@ -1,0 +1,45 @@
+{
+  "positive": [
+    {
+      "name": "info",
+      "routes": {
+        "/catdv/api/info": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"status\":\"OK\",\"apiVersion\":9,\"data\":{\"version\":\"CatDV Web Interface 7.0\",\"status\":\"Web Client and Web Services running\"}}"
+        }
+      },
+      "extract": [
+        "CatDV Web Interface 7.0"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "session required",
+      "routes": {
+        "/catdv/api/info": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"status\":\"AUTH\"}"
+        }
+      }
+    },
+    {
+      "name": "other api with apiVersion",
+      "routes": {
+        "/catdv/api/info": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"apiVersion\":9}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "positive": [
+    {
+      "name": "panel",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>MCPJungle Dashboard</title></head><body><div id=\"root\"></div></body></html>"
+        }
+      }
+    }
+  ],
+  "negative": [
+    {
+      "name": "article naming the product",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>Blog</title></head><body>MCPJungle Dashboard <div id=\"root\"></div></body></html>"
+        }
+      }
+    },
+    {
+      "name": "title without app shell",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>MCPJungle Dashboard</title></head><body>docs</body></html>"
+        }
+      }
+    }
+  ]
+}

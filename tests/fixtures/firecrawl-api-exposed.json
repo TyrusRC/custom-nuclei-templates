@@ -1,0 +1,42 @@
+{
+  "positive": [
+    {
+      "name": "root",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "body": "{\"message\":\"Firecrawl API\",\"documentation_url\":\"https://docs.firecrawl.dev\"}"
+        }
+      }
+    }
+  ],
+  "negative": [
+    {
+      "name": "docs page quoting it",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>Docs</title></head><body>{\"message\":\"Firecrawl API\",\"documentation_url\":\"https://docs.firecrawl.dev\"}</body></html>"
+        }
+      }
+    },
+    {
+      "name": "other api",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"message\":\"Other API\",\"documentation_url\":\"https://docs.firecrawl.dev\"}"
+        }
+      }
+    }
+  ]
+}
