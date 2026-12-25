@@ -1,0 +1,74 @@
+{
+  "positive": [
+    {
+      "name": "old",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html",
+            "Server": "ScreenConnect/25.2.3.9200-1 Microsoft-HTTPAPI/2.0"
+          },
+          "body": "<!doctype html><html><head><title>Support</title></head><body></body></html>"
+        }
+      },
+      "extract": [
+        "25.2.3"
+      ]
+    },
+    {
+      "name": "last affected",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html",
+            "Server": "ScreenConnect/26.6.4.9000-1 Microsoft-HTTPAPI/2.0"
+          },
+          "body": "<!doctype html><html><head><title>Support</title></head><body></body></html>"
+        }
+      }
+    }
+  ],
+  "negative": [
+    {
+      "name": "fixed",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html",
+            "Server": "ScreenConnect/26.6.5.9742-1 Microsoft-HTTPAPI/2.0"
+          },
+          "body": "<!doctype html><html><head><title>Support</title></head><body></body></html>"
+        }
+      }
+    },
+    {
+      "name": "newer",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html",
+            "Server": "ScreenConnect/26.7.0.1-1 Microsoft-HTTPAPI/2.0"
+          },
+          "body": "<!doctype html><html><head><title>Support</title></head><body></body></html>"
+        }
+      }
+    },
+    {
+      "name": "other server",
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html",
+            "Server": "Microsoft-IIS/10.0"
+          },
+          "body": "x"
+        }
+      }
+    }
+  ]
+}

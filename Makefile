@@ -1,4 +1,4 @@
-.PHONY: help validate lint severity-lint template-meta-lint check-dup stats index test ci
+.PHONY: help validate lint severity-lint template-meta-lint check-dup stats index test test-fixtures ci
 
 help:
 	@echo "Targets:"
@@ -10,6 +10,7 @@ help:
 	@echo "  check-dup ID=<id>  scripts/check-not-upstream.sh <id>"
 	@echo "  index              (re)build docs/upstream-index/ from upstream"
 	@echo "  test               run bats tests"
+	@echo "  test-fixtures      run templates against local fake servers (tests/fixtures)"
 	@echo "  stats              template counts per category and severity"
 
 validate:
@@ -24,7 +25,7 @@ severity-lint:
 template-meta-lint:
 	@./scripts/template-meta-lint.sh
 
-ci: validate lint severity-lint template-meta-lint test
+ci: validate lint severity-lint template-meta-lint test test-fixtures
 
 check-dup:
 	@if [ -z "$(ID)" ]; then echo "Usage: make check-dup ID=<id-or-cve>"; exit 2; fi
@@ -35,6 +36,9 @@ index:
 
 test:
 	bats tests/
+
+test-fixtures:
+	python3 -I tests/run-fixtures.py
 
 stats:
 	@echo "Templates per category:"

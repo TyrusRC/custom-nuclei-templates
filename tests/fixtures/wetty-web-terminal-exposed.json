@@ -1,0 +1,42 @@
+{
+  "positive": [
+    {
+      "name": "wetty",
+      "routes": {
+        "/wetty": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>WeTTY - The Web Terminal Emulator</title></head><body><div id=\"terminal\"></div></body></html>"
+        }
+      }
+    }
+  ],
+  "negative": [
+    {
+      "name": "article about wetty",
+      "routes": {
+        "/wetty": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>Blog</title></head><body>WeTTY - The Web Terminal Emulator</body></html>"
+        }
+      }
+    },
+    {
+      "name": "title only",
+      "routes": {
+        "/wetty": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>WeTTY - The Web Terminal Emulator</title></head><body></body></html>"
+        }
+      }
+    }
+  ]
+}

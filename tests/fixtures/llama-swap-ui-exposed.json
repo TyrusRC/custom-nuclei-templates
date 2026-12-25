@@ -1,0 +1,42 @@
+{
+  "positive": [
+    {
+      "name": "panel",
+      "routes": {
+        "/ui/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>llama-swap</title></head><body><div id=\"app\"></div></body></html>"
+        }
+      }
+    }
+  ],
+  "negative": [
+    {
+      "name": "article naming the product",
+      "routes": {
+        "/ui/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>Blog</title></head><body>llama-swap <div id=\"app\"></div></body></html>"
+        }
+      }
+    },
+    {
+      "name": "title without app shell",
+      "routes": {
+        "/ui/": {
+          "status": 200,
+          "headers": {
+            "Content-Type": "text/html"
+          },
+          "body": "<!doctype html><html><head><title>llama-swap</title></head><body>docs</body></html>"
+        }
+      }
+    }
+  ]
+}
