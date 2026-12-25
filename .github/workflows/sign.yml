@@ -1,0 +1,53 @@
+name: sign
+
+# Signs every template and publishes them as a release that consumers pin by checksum.
+# Runs only for main: the signing secrets must never be reachable from a pull request.
+on:
+  push:
+    branches: [main]
+    paths: [templates/**, .github/workflows/sign.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      NUCLEI_VERSION: 3.11.1
+      NUCLEI_SHA256: ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      # The binary sees the private key, so it is pinned by checksum.
+      - name: Install nuclei
+        run: |
+          zip="nuclei_${NUCLEI_VERSION}_linux_amd64.zip"
+          curl -sSfL -o "$zip" "https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VERSION}/$zip"
+          echo "${NUCLEI_SHA256}  $zip" | sha256sum -c -
+          unzip -q "$zip" nuclei -d "$RUNNER_TEMP/bin"
+
+      - name: Sign and verify
+        env:
+          NUCLEI_USER_CERTIFICATE: ${{ secrets.NUCLEI_USER_CERTIFICATE }}
+          NUCLEI_USER_PRIVATE_KEY: ${{ secrets.NUCLEI_USER_PRIVATE_KEY }}
+        run: scripts/sign-templates.sh "$RUNNER_TEMP/bin/nuclei" "$RUNNER_TEMP/out"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="signed-$(date -u +%Y%m%d)-${GITHUB_SHA::12}"
+          gh release view "$tag" >/dev/null 2>&1 ||
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" \
+              --notes "Signed templates built from $GITHUB_SHA." "$RUNNER_TEMP"/out/*
