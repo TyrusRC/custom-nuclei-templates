@@ -16,7 +16,7 @@ info:
   reference:
     - https://github.com/geeknik/the-nuclei-templates/blob/main/lutron-iot-default-login.yaml
     - https://www.lutron.com/TechnicalDocumentLibrary/040249.pdf
-  tags: custom,misconfigurations,iot,lutron,default-login
+  tags: custom,misconfigurations,iot,lutron,default-login,intrusive
 
 http:
   - method: GET
