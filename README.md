@@ -111,7 +111,7 @@ Some templates do more than read. Gate them by tag, for example `-etags intrusiv
 | `intrusive,destructive-write` | `spring4shell-cve-2022-22965` writes a JSP webshell to the target |
 | `intrusive,destructive-exec` | `redis-cve-2022-0543-sandbox-escape` runs `id` on the target |
 | `intrusive,default-login` | `circarlife-default-login`, `lutron-iot-default-login`, `rabbitmq-default-admin` |
-| `intrusive` | `command-injection-time-blind` (runs `sleep`), `xxe-xml-body-file-read`, `owasp-top10-a10-ssrf-metadata-endpoint`, `connect-proxy-enabled`, `cassandra-unauthenticated-access` |
+| `intrusive` | `command-injection-time-blind` (runs `sleep`), `xxe-xml-body-file-read`, `owasp-top10-a10-ssrf-metadata-endpoint`, `connect-proxy-enabled`, `cassandra-unauthenticated-access`, `oauth-dynamic-client-registration-public` |
 
 ## CI
 
